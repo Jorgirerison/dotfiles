@@ -393,6 +393,20 @@ hl.bind(mainMod .. " + mouse_up", hl.dsp.focus({ workspace = "e-1" }))
 hl.bind(mainMod .. " + SHIFT + mouse_down", hl.dsp.window.move({ workspace = "e+1" }))
 hl.bind(mainMod .. " + SHIFT + mouse_up", hl.dsp.window.move({ workspace = "e-1" }))
 
+-- Zoom da tela (como o pinch do touchpad): mainMod + ALT + scroll, ou mainMod + = / - (reset: mainMod + BackSpace)
+local function zoom(delta)
+  return function()
+    local cur = hl.get_config("cursor.zoom_factor") or 1
+    local new = math.max(1, math.min(10, cur * delta))
+    hl.config({ cursor = { zoom_factor = new } })
+  end
+end
+hl.bind(mainMod .. " + ALT + mouse_up", zoom(1.1))
+hl.bind(mainMod .. " + ALT + mouse_down", zoom(1 / 1.1))
+hl.bind(mainMod .. " + equal", zoom(1.25), { repeating = true })
+hl.bind(mainMod .. " + minus", zoom(1 / 1.25), { repeating = true })
+hl.bind(mainMod .. " + BackSpace", function() hl.config({ cursor = { zoom_factor = 1 } }) end)
+
 -- Move/resize windows with mainMod + LMB/RMB and dragging
 hl.bind(mainMod .. " + mouse:272", hl.dsp.window.drag(), { mouse = true })
 hl.bind(mainMod .. " + mouse:273", hl.dsp.window.resize(), { mouse = true })
